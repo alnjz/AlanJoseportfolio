@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0B1220;
+  --bg-secondary: #101A2B;
+  --bg-card: #14233B;
+  --accent-primary: #3478F6;
+  --accent-secondary: #48C6E5;
+  --text-primary: #F1F5F9;
+  --text-secondary: #A8B6C9;
+  --border-subtle: #26364D;
+}
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-midnight: var(--bg-primary);
+  --color-navy-dark: var(--bg-secondary);
+  --color-navy-card: var(--bg-card);
+  --color-electric-blue: var(--accent-primary);
+  --color-cyan-subtle: var(--accent-secondary);
+  --color-cool-white: var(--text-primary);
+  --color-blue-grey: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-secondary);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom subtle Midnight Tech scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Offset anchor jumps for sticky navbar */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

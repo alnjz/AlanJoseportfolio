@@ -143,13 +143,13 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "about", label: "About", href: "/#about" },
   { id: "skills", label: "Skills", href: "/#skills" },
   { id: "projects", label: "Projects", href: "/#projects" },
-  { id: "developer-console", label: "Console", href: "/#developer-console" },
+  { id: "console", label: "Console", href: "/#console" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "my-journey", label: "Journey", href: "/#my-journey" },
+  { id: "journey", label: "Journey", href: "/#journey" },
   { id: "education", label: "Education", href: "/#education" },
   { id: "certifications", label: "Certifications", href: "/#certifications" },
   { id: "beyond-technology", label: "Beyond Technology", href: "/#beyond-technology" },
-  { id: "beyond-the-frame", label: "Gallery", href: "/#beyond-the-frame" },
+  { id: "gallery", label: "Gallery", href: "/#gallery" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ];
 

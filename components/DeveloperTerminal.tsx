@@ -255,7 +255,7 @@ export function DeveloperTerminal() {
 
   return (
     <section
-      id="developer-console"
+      id="console"
       className="border-b border-[#26364D] bg-[#0B1220]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-20 sm:py-24 lg:py-28">

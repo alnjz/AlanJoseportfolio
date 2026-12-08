@@ -77,17 +77,47 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  const scrollToSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerEl = document.querySelector("header");
+    const navHeight = headerEl ? headerEl.getBoundingClientRect().height : 72;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - navHeight - 4;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ) => {
+    const wasMobileOpen = mobileOpen;
+    document.body.style.overflow = "";
     setMobileOpen(false);
     if (isHomePage) {
       const target = document.getElementById(id);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
         setActiveSection(id);
+        if (window.location.hash !== `#${id}`) {
+          window.history.replaceState(null, "", `#${id}`);
+        }
+        if (wasMobileOpen) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToSection(id);
+            });
+          });
+        } else {
+          scrollToSection(id);
+        }
       }
     }
   };
@@ -176,11 +206,11 @@ export function Navbar() {
         {mobileOpen ? (
           <motion.div
             id="mobile-navigation-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="min-[1200px]:hidden overflow-hidden border-t border-[#26364D] bg-[#0B1220]/98 backdrop-blur-lg"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="min-[1200px]:hidden absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-b border-[#26364D] bg-[#0B1220]/98 backdrop-blur-lg shadow-2xl shadow-black/50"
           >
             <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex flex-col gap-5 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

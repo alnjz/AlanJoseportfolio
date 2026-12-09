@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Download, MapPin, Compass, Target } from "lucide-react";
+import { Download, MapPin } from "lucide-react";
 import {
   ABOUT_CONTENT,
   LANGUAGES,
@@ -18,9 +18,8 @@ export function About() {
         <Reveal>
           <SectionHeading
             index="01"
-            eyebrow="Profile & Background"
-            title="About Me"
-            description="Software developer focused on practical AI, Computer Vision, and structured web engineering."
+            eyebrow="About Me"
+            title="THE MIND BEHIND THE WORK"
           />
         </Reveal>
 
@@ -90,33 +89,31 @@ export function About() {
 
           {/* Biography and core pillars */}
           <Reveal delay={0.08} className="lg:col-span-8 space-y-10">
-            <div className="space-y-5 text-base sm:text-[1.0625rem] leading-[1.78] text-[#F1F5F9]/92">
+            <p className="border-l-2 border-[#3478F6]/70 pl-5 font-serif text-xl sm:text-2xl lg:text-[1.65rem] text-[#F1F5F9] leading-[1.45] tracking-tight max-w-2xl">
+              {ABOUT_CONTENT.openingStatement}
+            </p>
+
+            <div className="space-y-5 text-base sm:text-[1.0625rem] leading-[1.8] text-[#F1F5F9]/90 max-w-2xl">
               {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Career Objective & Interests / Values */}
+            {/* Professional Direction & Areas of Interest */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div className="border border-[#26364D] bg-[#14233B]/70 p-6">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <Target className="w-4 h-4 text-[#48C6E5]" aria-hidden="true" />
-                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#48C6E5]">
-                    Career Objective
-                  </h3>
-                </div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#48C6E5] mb-3">
+                  Professional Direction
+                </h3>
                 <p className="text-sm text-[#A8B6C9] leading-relaxed">
                   {ABOUT_CONTENT.careerObjective}
                 </p>
               </div>
 
               <div className="border border-[#26364D] bg-[#14233B]/70 p-6">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <Compass className="w-4 h-4 text-[#48C6E5]" aria-hidden="true" />
-                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#48C6E5]">
-                    Professional Interests
-                  </h3>
-                </div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#48C6E5] mb-3">
+                  Areas of Interest
+                </h3>
                 <ul className="space-y-2 text-sm text-[#F1F5F9]/90">
                   {ABOUT_CONTENT.interests.map((interest) => (
                     <li key={interest} className="flex items-center gap-2.5">

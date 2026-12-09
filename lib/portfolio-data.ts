@@ -128,8 +128,8 @@ export const HERO_CONTENT = {
   quoteAuthor: "Alan Jose",
   name: "ALAN JOSE",
   role: "SOFTWARE DEVELOPER",
-  lead: "A BCA graduate passionate about software development, artificial intelligence and emerging technologies.",
-  sublead: "Explore my work, technical interests and development journey.",
+  statement:
+    "Where analytical thinking meets creative engineering, transforming ideas into purposeful technology.",
 };
 
 export const PHILOSOPHY_QUOTE = {
@@ -177,11 +177,14 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const ABOUT_CONTENT = {
+  openingStatement:
+    "Where analytical thinking meets creative engineering, transforming ideas into purposeful technology.",
   paragraphs: [
-    "I am Alan Jose, a BCA graduate and aspiring Software Developer from Malappuram, Kerala, India. I have a strong interest in software development, Artificial Intelligence, Machine Learning, Computer Vision and modern web technologies.",
-    "My technical interests include developing intelligent applications, exploring emerging technologies and building practical software solutions. Through academic projects, independent development and internship experience, I have gained exposure to Python programming, computer vision, AI integration and web development.",
-    "I am a curious learner who enjoys exploring new technologies, travelling and discovering different perspectives. I value consistency, discipline, timekeeping, teamwork and continuous improvement.",
-    "My long-term ambition is to establish and lead a technology company, developing innovative products and solutions that create meaningful value.",
+    "I'm Alan Jose, a Computer Applications graduate with a growing foundation in software development and an interest in the engineering behind intelligent systems.",
+    "My approach to technology is rooted in curiosity and analytical thinking. I enjoy breaking down complex problems, understanding the logic behind systems and exploring how different technologies can work together to create practical solutions.",
+    "My experience across programming, artificial intelligence, computer vision and web development has shaped the way I approach challenges. I value understanding over imitation, purposeful experimentation over unnecessary complexity, and building solutions that have a reason to exist.",
+    "Beyond technology, I value discipline, independence and continuous growth. Travelling, exploring new places and maintaining an active lifestyle keep me curious beyond my professional interests.",
+    "My ambition extends beyond becoming a software developer. I aspire to build and lead a technology company of my own — developing ideas and creating products that bring meaningful solutions into the world.",
   ],
   careerObjective:
     "Software Developer and BCA graduate focusing on Artificial Intelligence, Computer Vision, and full-stack software development — committed to translating real-world requirements into clean, reliable, and practical software systems.",

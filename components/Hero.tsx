@@ -75,12 +75,9 @@ export function Hero() {
               {HERO_CONTENT.name}
             </h1>
 
-            <div className="max-w-xl space-y-4 mb-9">
-              <p className="text-lg sm:text-xl text-[#F1F5F9]/95 leading-relaxed font-normal">
-                {HERO_CONTENT.lead}
-              </p>
-              <p className="text-sm sm:text-base text-[#A8B6C9] leading-relaxed">
-                {HERO_CONTENT.sublead}
+            <div className="max-w-xl mb-9">
+              <p className="text-lg sm:text-[1.35rem] text-[#F1F5F9]/95 leading-[1.6] font-normal tracking-[-0.01em]">
+                {HERO_CONTENT.statement}
               </p>
             </div>
 
